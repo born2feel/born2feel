@@ -1,27 +1,18 @@
-```text
-born2feel@github  ~/public
-❯ cat .profile
+![born2feel — backend, honeypots, Go and Python](assets/contour-print.svg)
 
-  backend      Go · Python
-  off hours    watching bots find
-               their way around a shell
+### What does a bot do once it gets a shell?
 
-❯ ls projects/
-  honeynet/         session replay
-  bookit/           booking bot
-  miniapp/          salon client app
-  kraken-tracker/   market data
-
-❯ ▌
-```
-
-[**honeynet**](https://github.com/born2feel/honeynet) · [bookit](https://github.com/born2feel/bookit) · [miniapp](https://github.com/born2feel/miniapp) · [kraken-tracker](https://github.com/born2feel/kraken-tracker)
+I built [**honeynet**](https://github.com/born2feel/honeynet) to watch that part. It records what visitors type into a fake Linux shell and lets me replay the session command by command.
 
 <details>
-<summary>↳ Watch an SSH session replay</summary>
+<summary>Watch a simulated SSH session</summary>
 
-A simulated bot checks the kernel and CPU inside honeynet’s fake shell.
-
-[![Honeynet dashboard replaying a simulated SSH session](assets/honeynet-replay.gif)](https://github.com/born2feel/honeynet#session-replay)
+![Honeynet replay showing a simulated bot inspecting the kernel and CPU](assets/honeynet-replay.gif)
 
 </details>
+
+### Elsewhere in my repos
+
+[**BookIt**](https://github.com/born2feel/bookit) takes appointment bookings in Telegram.  
+[**Salon Mini App**](https://born2feel.github.io/miniapp/) opens a demo client account in your browser.  
+[**Kraken Tracker**](https://github.com/born2feel/kraken-tracker) plots price and volume from daily market data.
