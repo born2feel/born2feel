@@ -1,18 +1,32 @@
-![born2feel — backend, honeypots, Go and Python](assets/contour-print.svg)
+![born2feel — backend, interfaces and automation](assets/contour-print.svg)
 
-### What does a bot do once it gets a shell?
+## Inside honeynet
 
-I built [**honeynet**](https://github.com/born2feel/honeynet) to watch that part. It records what visitors type into a fake Linux shell and lets me replay the session command by command.
+I wanted to see what happens *after* a bot logs in. [**honeynet**](https://github.com/born2feel/honeynet) gives it a simulated Linux shell. A Go service records the commands in SQLite, and a React dashboard plays them back in order.
 
 <details>
-<summary>Watch a simulated SSH session</summary>
+<summary>Watch the replay · SSH</summary>
 
-![Honeynet replay showing a simulated bot inspecting the kernel and CPU](assets/honeynet-replay.gif)
+![A simulated bot checks the kernel and CPU in the honeynet dashboard](assets/honeynet-replay.gif)
 
 </details>
 
-### Elsewhere in my repos
+## Selected builds
 
-[**BookIt**](https://github.com/born2feel/bookit) takes appointment bookings in Telegram.  
-[**Salon Mini App**](https://born2feel.github.io/miniapp/) opens a demo client account in your browser.  
-[**Kraken Tracker**](https://github.com/born2feel/kraken-tracker) plots price and volume from daily market data.
+**[BookIt](https://github.com/born2feel/bookit)** · Telegram booking  
+Clients pick a free slot. The owner handles bookings and days off in the same chat. Built with Python, aiogram and SQLAlchemy.
+
+**[Salon Mini App](https://github.com/born2feel/miniapp)** · Client account  
+An Angular and TypeScript app for visits, loyalty cards and bookings. [Try the browser demo ↗](https://born2feel.github.io/miniapp/)
+
+**[Kraken Tracker](https://github.com/born2feel/kraken-tracker)** · Market data  
+A Python CLI collects daily candles and plots price and volume. GitHub Actions keeps the dataset up to date.
+
+## Toolkit
+
+| Area | Technologies |
+| :--- | :--- |
+| **Languages** | Go, Python, TypeScript, Java |
+| **Interfaces** | React, Angular, RxJS, aiogram |
+| **Storage** | PostgreSQL, SQLite, SQLAlchemy, Alembic |
+| **Build & test** | Docker Compose, GitHub Actions, pytest, Maven |
