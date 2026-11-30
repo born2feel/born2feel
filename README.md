@@ -26,7 +26,7 @@ A Python CLI collects daily candles and plots price and volume. GitHub Actions k
 
 | Area | Technologies |
 | :--- | :--- |
-| **Languages** | Go, Python, TypeScript, Java |
+| **Languages** | Go, Python, TypeScript, Java, Rust |
 | **Interfaces** | React, Angular, RxJS, aiogram |
 | **Storage** | PostgreSQL, SQLite, SQLAlchemy, Alembic |
 | **Build & test** | Docker Compose, GitHub Actions, pytest, Maven |
