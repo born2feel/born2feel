@@ -17,7 +17,9 @@ I wanted to see what happens *after* a bot logs in. [**honeynet**](https://githu
 Clients pick a free slot. The owner handles bookings and days off in the same chat. Built with Python, aiogram and SQLAlchemy.
 
 **[Salon Mini App](https://github.com/born2feel/miniapp)** · Client account  
-An Angular and TypeScript app for visits, loyalty cards and bookings. [Try the browser demo ↗](https://born2feel.github.io/miniapp/)
+An Angular and TypeScript app for visits, loyalty cards and bookings.
+
+[**Open the salon demo ↗**](https://born2feel.github.io/miniapp/?demo=1)
 
 **[Kraken Tracker](https://github.com/born2feel/kraken-tracker)** · Market data  
 A Python CLI collects daily candles and plots price and volume. GitHub Actions keeps the dataset up to date.
