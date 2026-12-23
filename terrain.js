@@ -4,7 +4,7 @@ const canvas = $("canvas"),
   pause = $("#pause"),
   next = $("#next");
 const ru = document.documentElement.lang === "ru";
-const palettes = [12, 177, 255, 329];
+const palettes = [73, 177, 255, 329];
 let
   playing = !matchMedia("(prefers-reduced-motion: reduce)").matches,
   visible = false,
@@ -85,7 +85,7 @@ function paint() {
     ctx.stroke();
     ctx.lineTo(635 - v * 53, 490);
     ctx.lineTo(65 - v * 53, 490);
-    ctx.fillStyle = "#101011";
+    ctx.fillStyle = "#090909";
     ctx.fill();
   }
 }
@@ -99,7 +99,7 @@ function loop(now) {
 }
 function schedule() {
   cancelAnimationFrame(frame);
-  if (playing && visible && !document.hidden && !document.querySelector("dialog[open]"))
+  if (!canvas.closest("figure").hidden && playing && visible && !document.hidden && !document.querySelector("dialog[open]"))
     frame = requestAnimationFrame(loop);
 }
 new ResizeObserver(() => {
@@ -124,4 +124,14 @@ next.onclick = () => {
   t = 0;
   controls();
   paint();
+};
+
+const mode = $("#mode");
+const figure = $("figure");
+mode.hidden = false;
+mode.onclick = () => {
+  figure.hidden = !figure.hidden;
+  mode.setAttribute("aria-pressed", String(!figure.hidden));
+  $(".hero").classList.toggle("alternate", !figure.hidden);
+  schedule();
 };
