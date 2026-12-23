@@ -398,21 +398,6 @@ article {
   box-shadow: 0 14px 30px #0006;
   outline: 1px solid #ffffff30;
 }
-#bookit .preview {
-  background: linear-gradient(120deg, #192e51, #467db0);
-}
-#bookit img {
-  width: 56%;
-  margin-top: -17%;
-}
-#miniapp .preview {
-  background: linear-gradient(125deg, #48415e, #9982bf);
-}
-#miniapp img {
-  width: 53%;
-  border: 6px solid #202020;
-  border-radius: 18px;
-}
 #kraken-tracker .preview {
   background: linear-gradient(125deg, #9b4829, #f49356);
 }
