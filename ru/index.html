@@ -15,7 +15,7 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23ccff18' stroke-width='6' d='M16 0v32M0 16h32M5 5l22 22M5 27L27 5'/%3E%3C/svg%3E"
       rel="icon"
     />
-    <link href="../site.css?v=3" rel="stylesheet" />
+    <link href="../site.css?v=4" rel="stylesheet" />
     <link href="https://born2feel.dev/ru/" rel="canonical" />
     <link
       href="https://born2feel.dev/"
@@ -91,9 +91,8 @@
         </picture>
         <button id="mode" hidden aria-pressed="false"><span aria-hidden="true">◈</span> Рельеф</button>
         <div class="copy">
-          <div class="micro eyebrow">Разработчик ПО</div>
+          <div class="micro eyebrow" lang="en">Backend &nbsp;/&nbsp; Rust + Go</div>
           <h1>born2feel</h1>
-          <p>Пишу на Rust и Go. Создаю локального ИИ-ассистента и инструменты для анализа сетевых сессий.</p>
           <div class="actions">
             <a class="primary" href="https://t.me/archcarcosa" aria-label="Написать мне в Telegram">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 3 2 11l7 2.4L18 7l-7 8 6.8 5.1z" fill="currentColor"/></svg>
@@ -142,17 +141,15 @@
                 width="1100"
               />
             </div>
-            <div>
-              <h3>COSA</h3>
+            <h3>COSA</h3>
               <div class="stack">
                 <span>Rust</span><span>Ollama</span><span>Telegram</span>
               </div>
-              <p>COSA — локальный ИИ-ассистент. Раньше мой Telegram-бот зависал, пока модель готовила ответ. Я написал сервер на Rust, и теперь даже во время генерации можно проверить статус сервисов или найти заметку в памяти ассистента.</p>
+              <p>Локальный ИИ-ассистент на CPU. Сервер на Rust обрабатывает команды отдельно от запросов к модели. Пока Ollama пишет ответ, можно проверить статус или найти заметку.</p>
               <div class="links">
                 <a aria-label="Код · COSA" href="https://github.com/born2feel/cosa">Код</a>
                 <a aria-label="Архитектура · COSA" href="https://github.com/born2feel/cosa/blob/main/docs/ARCHITECTURE.md">Архитектура</a>
               </div>
-            </div>
           </article>
           <article id="honeynet">
             <div class="preview">
@@ -169,11 +166,7 @@
             <div class="stack">
               <span>Go</span><span>React</span><span>SQLite</span>
             </div>
-            <p>
-              Что делает бот после входа на сервер? Я написал имитацию командной
-              оболочки, которая сохраняет команды в SQLite. В панели на React
-              можно воспроизвести весь сеанс по порядку.
-            </p>
+            <p>Бот попадает в имитацию командной строки. Каждая команда сохраняется в SQLite. Сессию можно воспроизвести от входа до отключения, не выполняя самих команд.</p>
             <div class="links">
               <a
                 aria-label="Код · honeynet"
@@ -201,11 +194,7 @@
             <div class="stack">
               <span>Python</span><span>CSV</span><span>GitHub Actions</span>
             </div>
-            <p>
-              Утилита запрашивает дневные свечи через API Kraken и добавляет в
-              CSV только новые записи. GitHub Actions по расписанию обновляет
-              график цены и объёма.
-            </p>
+            <p>История торгов BTC/USD на Kraken. Каждый день скрипт добавляет в CSV недостающие свечи и обновляет график цены и объёма торгов.</p>
             <div class="links">
               <a
                 aria-label="Код · Kraken Tracker"
@@ -221,14 +210,16 @@
         </div>
       </section>
       <section class="about" id="about">
-        <h2>Обо мне</h2>
+        <h2 class="micro eyebrow">Обо мне</h2>
         <div>
-          <p>Мне интересно, что происходит за интерфейсом. Всё началось с сервера на Linux и вопроса, как запустить языковую модель без видеокарты. Из этого эксперимента выросла COSA.</p>
-          <div class="links">
-            <a href="https://github.com/born2feel">Профиль на GitHub</a>
-          </div>
+          <p>Сначала я арендовал сервер. Что с ним делать, придумал уже потом.</p>
+          <p>Решил проверить, на что способна языковая модель без видеокарты. Запустил её, подключил к Telegram и заметил странность. Пока модель писала ответ, бот молчал даже на простую команду <code>/status</code>. Так у меня появился повод разобраться, как устроены очереди задач и что можно выполнять параллельно.</p>
+          <a class="origin" href="https://github.com/born2feel/cosa/blob/main/docs/ARCHITECTURE.md">Как устроена COSA</a>
         </div>
       </section>
+      <div class="film" aria-hidden="true">
+        <img src="../assets/afterhours.webp" width="1440" height="480" loading="lazy" decoding="async" alt="" />
+      </div>
       <section id="contact">
         <h2 class="micro eyebrow">Написать в Telegram</h2>
         <div class="contact-row">

@@ -15,7 +15,7 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23ccff18' stroke-width='6' d='M16 0v32M0 16h32M5 5l22 22M5 27L27 5'/%3E%3C/svg%3E"
       rel="icon"
     />
-    <link href="site.css?v=3" rel="stylesheet" />
+    <link href="site.css?v=4" rel="stylesheet" />
     <link href="https://born2feel.dev/" rel="canonical" />
     <link
       href="https://born2feel.dev/"
@@ -91,9 +91,8 @@
         </picture>
         <button id="mode" hidden aria-pressed="false"><span aria-hidden="true">◈</span> Terrain</button>
         <div class="copy">
-          <div class="micro eyebrow">Software developer</div>
+          <div class="micro eyebrow" lang="en">Backend &nbsp;/&nbsp; Rust + Go</div>
           <h1>born2feel</h1>
-          <p>I build tools in Rust and Go, from a local AI assistant to a dashboard that replays shell sessions.</p>
           <div class="actions">
             <a class="primary" href="https://t.me/archcarcosa" aria-label="Message me on Telegram">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 3 2 11l7 2.4L18 7l-7 8 6.8 5.1z" fill="currentColor"/></svg>
@@ -142,17 +141,15 @@
                 width="1100"
               />
             </div>
-            <div>
-              <h3>COSA</h3>
+            <h3>COSA</h3>
               <div class="stack">
                 <span>Rust</span><span>Ollama</span><span>Telegram</span>
               </div>
-              <p>COSA is a local AI assistant. It started as a Telegram bot that froze while the model was responding. I built a Rust server that keeps diagnostics, arithmetic and memory lookups available while Ollama generates a reply on the CPU.</p>
+              <p>A local AI assistant running on a CPU. The Rust server handles status checks and memory lookups while Ollama is still writing a reply.</p>
               <div class="links">
                 <a aria-label="Source · COSA" href="https://github.com/born2feel/cosa">Source</a>
                 <a aria-label="Architecture · COSA" href="https://github.com/born2feel/cosa/blob/main/docs/ARCHITECTURE.md">Architecture</a>
               </div>
-            </div>
           </article>
           <article id="honeynet">
             <div class="preview">
@@ -169,12 +166,7 @@
             <div class="stack">
               <span>Go</span><span>React</span><span>SQLite</span>
             </div>
-            <p>
-              What does a bot do after it logs in? I built a simulated shell
-              that records each command in SQLite. The React dashboard replays
-              the session in order, so I can trace it without piecing together
-              raw logs.
-            </p>
+            <p>A decoy shell records every command a bot sends. Replay a session from the first login to the last command without executing any of it.</p>
             <div class="links">
               <a
                 aria-label="Source · honeynet"
@@ -202,11 +194,7 @@
             <div class="stack">
               <span>Python</span><span>CSV</span><span>GitHub Actions</span>
             </div>
-            <p>
-              I built a command-line tool that fetches daily candles from Kraken
-              and appends only new entries to CSV. A scheduled GitHub Actions
-              workflow refreshes the price and volume chart.
-            </p>
+            <p>A daily record of BTC/USD on Kraken. A scheduled job appends missing candles to a CSV file and redraws the price and volume chart.</p>
             <div class="links">
               <a
                 aria-label="Source · Kraken Tracker"
@@ -222,14 +210,16 @@
         </div>
       </section>
       <section class="about" id="about">
-        <h2>About me</h2>
+        <h2 class="micro eyebrow">About me</h2>
         <div>
-          <p>I like finding out what happens behind an interface. I started with a Linux server and a question about running language models without a GPU. That experiment became COSA.</p>
-          <div class="links">
-            <a href="https://github.com/born2feel">GitHub profile</a>
-          </div>
+          <p>I rented a server before I knew what to do with it.</p>
+          <p>I wanted to see how far I could get running a language model on a CPU. Once I hooked it up to Telegram, I noticed the bot ignored even a simple <code>/status</code> until the model finished writing. That got me into job queues and concurrency.</p>
+          <a class="origin" href="https://github.com/born2feel/cosa/blob/main/docs/ARCHITECTURE.md">Inside COSA</a>
         </div>
       </section>
+      <div class="film" aria-hidden="true">
+        <img src="assets/afterhours.webp" width="1440" height="480" loading="lazy" decoding="async" alt="" />
+      </div>
       <section id="contact">
         <h2 class="micro eyebrow">Get in touch on Telegram</h2>
         <div class="contact-row">
