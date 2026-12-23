@@ -19,8 +19,6 @@ Clients pick a free slot. The owner handles bookings and days off in the same ch
 **[Salon Mini App](https://github.com/born2feel/miniapp)** · Client account  
 An Angular and TypeScript app for visits, loyalty cards and bookings.
 
-[**Open the salon demo ↗**](https://born2feel.github.io/miniapp/?demo=1)
-
 **[Kraken Tracker](https://github.com/born2feel/kraken-tracker)** · Market data  
 A Python CLI collects daily candles and plots price and volume. GitHub Actions keeps the dataset up to date.
 
