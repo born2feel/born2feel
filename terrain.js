@@ -3,7 +3,9 @@ const canvas = $("canvas"),
   ctx = canvas.getContext("2d"),
   pause = $("#pause"),
   next = $("#next");
-let ru = false,
+const ru = document.documentElement.lang === "ru";
+const palettes = [12, 177, 255, 329];
+let
   playing = !matchMedia("(prefers-reduced-motion: reduce)").matches,
   visible = false,
   frame = 0,
@@ -20,7 +22,6 @@ function controls() {
   for (const b of [pause, next]) b.setAttribute("aria-label", b.title);
   $("#fig").textContent = "FIG. " + String(seed + 1).padStart(2, "0");
 }
-ru = document.documentElement.lang === "ru";
 controls();
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 motion.addEventListener("change", () => {
@@ -51,10 +52,15 @@ function paint() {
       const k = u - peak + wave,
         l = u - left + wave,
         m = u - 0.53 - wave;
-      const z =
+      const mountain =
         241 * Math.exp(-9 * k * k - 4 * a * a) +
         125 * Math.exp(-14 * l * l - 6 * b * b) +
         115 * Math.exp(-16 * m * m - 8 * (v - 0.28) ** 2);
+      // Cycle through peaks, a caldera and a folded ridge.
+      const z = seed % 3 === 0 ? mountain
+        : seed % 3 === 1
+          ? 155 * Math.exp(-26 * (u * u + v * v - 0.28) ** 2)
+          : 210 * Math.exp(-12 * (v + 0.24 * Math.sin(6 * u + phase)) ** 2 - 2 * u * u);
       const ripple =
         1 +
         0.067 * Math.cos(15 * u + 6 * v + phase) +
@@ -71,7 +77,7 @@ function paint() {
     }
     ctx.strokeStyle =
       "hsl(" +
-      (12 + 10 * (1 - v)) +
+      (palettes[seed % palettes.length] + 10 * (1 - v)) +
       ",100%," +
       (55 - 16 * v + 5 * Math.cos(v * 5)) +
       "%)";
@@ -84,7 +90,7 @@ function paint() {
   }
 }
 function loop(now) {
-  if (now - last > 64) {
+  if (now - last >= 40) {
     t += Math.min(0.08, (now - last) / 1000);
     last = now;
     paint();
@@ -93,7 +99,7 @@ function loop(now) {
 }
 function schedule() {
   cancelAnimationFrame(frame);
-  if (playing && visible && !document.hidden)
+  if (playing && visible && !document.hidden && !document.querySelector("dialog[open]"))
     frame = requestAnimationFrame(loop);
 }
 new ResizeObserver(() => {
@@ -107,6 +113,7 @@ new IntersectionObserver(([entry]) => {
   schedule();
 }).observe(canvas);
 document.addEventListener("visibilitychange", schedule);
+new MutationObserver(schedule).observe($("dialog"), { attributes: true, attributeFilter: ["open"] });
 pause.onclick = () => {
   playing = !playing;
   controls();

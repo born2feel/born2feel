@@ -118,10 +118,7 @@ footer a:hover {
 .copy {
   position: relative;
   z-index: 1;
-  pointer-events: none;
-}
-.copy a {
-  pointer-events: auto;
+
 }
 .micro {
   font: 12px/1.5 var(--mono);
@@ -570,5 +567,158 @@ footer a {
   }
   .preview:hover img {
     transform: translateY(-5px);
+  }
+}
+
+/* Project viewer */
+.preview button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: zoom-in;
+  border-radius: inherit;
+  display: flex;
+  justify-content: end;
+  align-items: start;
+  padding: 12px;
+}
+.preview button:focus-visible {
+  outline-offset: -4px;
+}
+.preview button:after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  background: #101011eb;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font: 22px Arial, sans-serif;
+  border: 1px solid #fff4;
+}
+.preview button:is(:hover,:focus-visible):after {
+  color: var(--bg);
+  background: var(--hot);
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  color: var(--ink);
+  background: #171719;
+  padding: 0;
+  border: 1px solid #ffffff2b;
+  border-radius: 16px;
+  width: min(94vw, 1100px);
+}
+dialog::backdrop {
+  background: #060607e8;
+}
+dialog > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px 6px 18px;
+  font-weight: bold;
+}
+#zoom {
+  margin-left: auto;
+  margin-right: 10px;
+  font: 14px var(--mono);
+}
+#zoom[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--hot);
+}
+.viewport {
+  overflow: auto;
+  max-height: 76vh;
+  overscroll-behavior: contain;
+}
+.actual img {
+  width: auto;
+  max-height: none;
+  margin: auto;
+}
+dialog img {
+  display: block;
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+}
+dialog button,
+#copy {
+  border: 1px solid #505054;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+}
+dialog button:hover,
+#copy:hover {
+  color: var(--hot);
+  border-color: currentColor;
+}
+
+/* Contact */
+#contact {
+  padding: clamp(40px, 6vw, 96px) 0;
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse at 18% 100%, #ff652313, transparent 60%);
+}
+.contact-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  margin-top: 16px;
+}
+.contact-row a {
+  display: flex;
+  gap: .3em;
+  align-items: center;
+  font-size: clamp(28px, 9.6vw, 132px);
+  letter-spacing: -.065em;
+  font-weight: bold;
+  line-height: 1.2;
+  min-height: 44px;
+}
+.contact-row a svg {
+  width: .72em;
+  height: .72em;
+  color: var(--hot);
+}
+.contact-row a:hover {
+  color: var(--hot);
+}
+#copy:not([hidden]) {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.contact-row span {
+  position: absolute;
+  top: calc(100% + 6px);
+  font: 13px var(--mono);
+  color: var(--ink);
+}
+.github {
+  min-height: 44px;
+}
+.hero p {
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: no-preference) {
+  a, button, .contact-row svg, .brand svg {
+    transition: color .18s, background-color .18s, transform .28s ease;
+  }
+  .brand:hover svg {
+    transform: rotate(90deg);
+  }
+  .contact-row a:hover svg {
+    transform: translate(8%, -8%);
+  }
+  .primary:hover {
+    transform: translateY(-2px);
   }
 }

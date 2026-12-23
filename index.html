@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title>born2feel — Software developer portfolio</title>
+    <title>born2feel</title>
     <meta
       content="Selected software by born2feel. Explore COSA, a local AI assistant in Rust, honeynet for session replay and Kraken Tracker for market data."
       name="description"
@@ -14,7 +14,7 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23ff6030' stroke-width='6' d='M16 0v32M0 16h32M5 5l22 22M5 27L27 5'/%3E%3C/svg%3E"
       rel="icon"
     />
-    <link href="site.css" rel="stylesheet" />
+    <link href="site.css?v=2" rel="stylesheet" />
     <link href="https://born2feel.dev/" rel="canonical" />
     <link
       href="https://born2feel.dev/"
@@ -32,7 +32,7 @@
       rel="alternate"
     />
     <meta
-      content="born2feel — Software developer portfolio"
+      content="born2feel"
       property="og:title"
     />
     <meta content="website" property="og:type" />
@@ -97,15 +97,12 @@
         <div class="copy">
           <div class="micro eyebrow">Software developer</div>
           <h1>born2feel<em>.</em></h1>
-          <p>
-            I build a local AI assistant and tools for analyzing network sessions and market data.
-          </p>
+          <p>I build tools in Rust and Go, from a local AI assistant to a dashboard that replays shell sessions.</p>
           <div class="actions">
-            <a class="primary" href="#work"
-              ><span>View projects</span
-              ><svg aria-hidden="true" viewbox="0 0 24 24">
-                <path d="M12 4v16m-7-7 7 7 7-7"></path></svg
-            ></a>
+            <a class="primary" href="https://t.me/archcarcosa" aria-label="Message me on Telegram">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 3 2 11l7 2.4L18 7l-7 8 6.8 5.1z" fill="currentColor"/></svg>
+              Message me
+            </a>
             <a class="github" href="https://github.com/born2feel"
               ><svg aria-hidden="true" viewbox="0 0 24 24">
                 <path
@@ -231,18 +228,29 @@
       <section class="about" id="about">
         <h2>About me</h2>
         <div>
-          <p>
-            I like making server activity visible. In honeynet, that means
-            turning a stream of shell commands into a replay you can follow. I’m
-            learning Rust and experimenting with local language models on Linux.
-          </p>
+          <p>I like finding out what happens behind an interface. I started with a Linux server and a question about running language models without a GPU. That experiment became COSA.</p>
           <div class="links">
-            <a href="https://github.com/born2feel">Find me on GitHub</a>
+            <a href="https://github.com/born2feel">GitHub profile</a>
           </div>
+        </div>
+      </section>
+      <section id="contact">
+        <h2 class="micro eyebrow">Get in touch on Telegram</h2>
+        <div class="contact-row">
+          <a href="https://t.me/archcarcosa">@archcarcosa<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
+          <button id="copy" hidden aria-label="Copy Telegram username">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16Q3 16 3 14V6Q3 3 6 3H14Q16 3 16 4"/></svg>
+          </button>
+          <span role="status"></span>
         </div>
       </section>
     </main>
     <footer><span>© born2feel</span><a href="#top">Back to top ↑</a></footer>
-    <script defer="" src="terrain.js"></script>
+    <dialog aria-labelledby="caption">
+      <div><span id="caption"></span><button id="zoom" aria-pressed="false" aria-label="Actual size">1:1</button><button aria-label="Close">×</button></div>
+      <div class="viewport"><img alt="" /></div>
+    </dialog>
+    <script defer src="portfolio.js"></script>
+    <script defer="" src="terrain.js?v=2"></script>
   </body>
 </html>
