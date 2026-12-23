@@ -6,7 +6,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>born2feel — Проекты разработчика</title>
     <meta
-      content="Портфолио born2feel. Воспроизведение сетевых сессий и сбор рыночных данных."
+      content="Портфолио born2feel. COSA — локальный ИИ-ассистент на Rust, honeynet для анализа сессий и Kraken Tracker для сбора рыночных данных."
       name="description"
     />
     <meta content="#101011" name="theme-color" />
@@ -34,7 +34,7 @@
     <meta content="born2feel — Проекты разработчика" property="og:title" />
     <meta content="website" property="og:type" />
     <meta
-      content="Портфолио born2feel. Воспроизведение сетевых сессий и сбор рыночных данных."
+      content="Портфолио born2feel. COSA — локальный ИИ-ассистент на Rust, honeynet для анализа сессий и Kraken Tracker для сбора рыночных данных."
       property="og:description"
     />
     <meta
@@ -98,8 +98,7 @@
           <div class="micro eyebrow">Разработчик</div>
           <h1>born2feel<em>.</em></h1>
           <p>
-            Делаю инструменты для анализа сетевых сессий и
-            сбора рыночных данных.
+            Разрабатываю локального ИИ-ассистента и инструменты для анализа сетевых сессий и рыночных данных.
           </p>
           <div class="actions">
             <a class="primary" href="#work"
@@ -133,12 +132,35 @@
       </section>
       <section id="work" tabindex="-1">
         <div class="bar">
-          <h2><span>Избранные проекты</span><sup>02</sup></h2>
+          <h2><span>Избранные проекты</span><sup>03</sup></h2>
           <a href="https://github.com/born2feel?tab=repositories"
             >Все репозитории</a
           >
         </div>
         <div class="grid">
+          <article id="cosa">
+            <div class="preview">
+              <img
+                alt="Консоль COSA с результатом вычисления и статусом сервисов"
+                decoding="async"
+                height="757"
+                loading="lazy"
+                src="../assets/cosa.webp"
+                width="1100"
+              />
+            </div>
+            <div>
+              <h3>COSA</h3>
+              <div class="stack">
+                <span>Rust</span><span>Ollama</span><span>Telegram</span>
+              </div>
+              <p>COSA — локальный ИИ-ассистент. Раньше мой Telegram-бот зависал, пока модель готовила ответ. Я написал сервер на Rust, и теперь даже во время генерации можно проверить статус сервисов или найти заметку в памяти ассистента.</p>
+              <div class="links">
+                <a aria-label="Код · COSA" href="https://github.com/born2feel/cosa">Код</a>
+                <a aria-label="Архитектура · COSA" href="https://github.com/born2feel/cosa/blob/main/docs/ARCHITECTURE.md">Архитектура</a>
+              </div>
+            </div>
+          </article>
           <article id="honeynet">
             <div class="preview">
               <img

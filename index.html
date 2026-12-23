@@ -6,7 +6,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>born2feel — Software developer portfolio</title>
     <meta
-      content="Selected software by born2feel. Explore a session replay dashboard and a market data pipeline."
+      content="Selected software by born2feel. Explore COSA, a local AI assistant in Rust, honeynet for session replay and Kraken Tracker for market data."
       name="description"
     />
     <meta content="#101011" name="theme-color" />
@@ -37,7 +37,7 @@
     />
     <meta content="website" property="og:type" />
     <meta
-      content="Selected software by born2feel. Explore a session replay dashboard and a market data pipeline."
+      content="Selected software by born2feel. Explore COSA, a local AI assistant in Rust, honeynet for session replay and Kraken Tracker for market data."
       property="og:description"
     />
     <meta content="https://born2feel.dev/" property="og:url" />
@@ -98,8 +98,7 @@
           <div class="micro eyebrow">Software developer</div>
           <h1>born2feel<em>.</em></h1>
           <p>
-            I build tools to replay network sessions and
-            track market data.
+            I build a local AI assistant and tools for analyzing network sessions and market data.
           </p>
           <div class="actions">
             <a class="primary" href="#work"
@@ -133,12 +132,35 @@
       </section>
       <section id="work" tabindex="-1">
         <div class="bar">
-          <h2><span>Selected work</span><sup>02</sup></h2>
+          <h2><span>Selected work</span><sup>03</sup></h2>
           <a href="https://github.com/born2feel?tab=repositories"
             >All repositories</a
           >
         </div>
         <div class="grid">
+          <article id="cosa">
+            <div class="preview">
+              <img
+                alt="COSA console showing a calculation result and service status"
+                decoding="async"
+                height="757"
+                loading="lazy"
+                src="assets/cosa.webp"
+                width="1100"
+              />
+            </div>
+            <div>
+              <h3>COSA</h3>
+              <div class="stack">
+                <span>Rust</span><span>Ollama</span><span>Telegram</span>
+              </div>
+              <p>COSA is a local AI assistant. It started as a Telegram bot that froze while the model was responding. I built a Rust server that keeps diagnostics, arithmetic and memory lookups available while Ollama generates a reply on the CPU.</p>
+              <div class="links">
+                <a aria-label="Source · COSA" href="https://github.com/born2feel/cosa">Source</a>
+                <a aria-label="Architecture · COSA" href="https://github.com/born2feel/cosa/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+              </div>
+            </div>
+          </article>
           <article id="honeynet">
             <div class="preview">
               <img

@@ -398,6 +398,22 @@ article {
   box-shadow: 0 14px 30px #0006;
   outline: 1px solid #ffffff30;
 }
+#cosa .preview {
+  aspect-ratio: 1.7;
+  background: linear-gradient(125deg, #274469, #55c5b4);
+}
+@media (min-width: 761px) {
+  #cosa {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 3vw;
+  }
+  #cosa h3 {
+    margin-top: 0;
+  }
+}
 #kraken-tracker .preview {
   background: linear-gradient(125deg, #9b4829, #f49356);
 }
