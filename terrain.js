@@ -1,5 +1,5 @@
 const $ = (s) => document.querySelector(s);
-const canvas = $("canvas"),
+const canvas = $("figure canvas"),
   ctx = canvas.getContext("2d"),
   pause = $("#pause"),
   next = $("#next");

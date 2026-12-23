@@ -15,7 +15,7 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23ccff18' stroke-width='6' d='M16 0v32M0 16h32M5 5l22 22M5 27L27 5'/%3E%3C/svg%3E"
       rel="icon"
     />
-    <link href="../site.css?v=4" rel="stylesheet" />
+    <link href="../site.css?v=5" rel="stylesheet" />
     <link href="https://born2feel.dev/ru/" rel="canonical" />
     <link
       href="https://born2feel.dev/"
@@ -43,7 +43,7 @@
       property="og:url"
     />
     <meta
-      content="https://born2feel.dev/assets/cover.jpg"
+      content="https://born2feel.dev/assets/night.jpg"
       property="og:image"
     />
     <meta content="born2feel" property="og:image:alt" />
@@ -72,8 +72,7 @@
         >b2f</a
       >
       <nav>
-        <a href="#work">Проекты</a><a href="#about">Обо мне</a
-        ><a class="contact-nav" href="#contact">Контакт</a><a
+        <a href="#work">Проекты</a><a class="contact-nav" href="#contact">Контакт</a><a
           aria-label="EN — English"
           href="../"
           hreflang="en"
@@ -85,10 +84,7 @@
     </header>
     <main>
       <section class="hero">
-        <picture>
-          <source media="(max-width: 760px)" srcset="../assets/tower.webp" />
-          <img src="../assets/citadel.webp" alt="" width="1922" height="818" fetchpriority="high" />
-        </picture>
+        <canvas id="sky" aria-hidden="true"></canvas>
         <button id="mode" hidden aria-pressed="false"><span aria-hidden="true">◈</span> Рельеф</button>
         <div class="copy">
           <div class="micro eyebrow" lang="en">Backend &nbsp;/&nbsp; Rust + Go</div>
@@ -209,17 +205,6 @@
           </article>
         </div>
       </section>
-      <section class="about" id="about">
-        <h2 class="micro eyebrow">Обо мне</h2>
-        <div>
-          <p>Сначала я арендовал сервер. Что с ним делать, придумал уже потом.</p>
-          <p>Решил проверить, на что способна языковая модель без видеокарты. Запустил её, подключил к Telegram и заметил странность. Пока модель писала ответ, бот молчал даже на простую команду <code>/status</code>. Так у меня появился повод разобраться, как устроены очереди задач и что можно выполнять параллельно.</p>
-          <a class="origin" href="https://github.com/born2feel/cosa/blob/main/docs/ARCHITECTURE.md">Как устроена COSA</a>
-        </div>
-      </section>
-      <div class="film" aria-hidden="true">
-        <img src="../assets/afterhours.webp" width="1440" height="480" loading="lazy" decoding="async" alt="" />
-      </div>
       <section id="contact">
         <h2 class="micro eyebrow">Написать в Telegram</h2>
         <div class="contact-row">
@@ -237,6 +222,7 @@
       <div class="viewport"><img alt="" /></div>
     </dialog>
     <script defer src="../portfolio.js?v=3"></script>
-    <script defer="" src="../terrain.js?v=3"></script>
+    <script defer src="../sky.js"></script>
+    <script defer="" src="../terrain.js?v=5"></script>
   </body>
 </html>
