@@ -272,3 +272,30 @@ dialog button:hover,
   .actions,nav,.links,.stack { font-size:11px;gap:10px }
   .actions a { gap:6px }
 }
+
+/* Journal */
+@media(max-width:460px){nav .contact-nav{display:none}}
+.journal { margin:0 var(--margin);padding-bottom:clamp(50px,8vw,120px) }
+.journal h1 { font:500 clamp(36px,6vw,94px)/1.04 Arial,sans-serif;letter-spacing:-.055em;margin:26px 0;text-wrap:balance }
+.journal .mast { position:relative;isolation:isolate;padding:clamp(44px,8vw,124px) 0 }
+.mast #sky { mask-image:linear-gradient(90deg,transparent,black 65%);height:100%;width:100% }
+.mast h1 {font:700 clamp(72px,12vw,170px)/1 Gothic,serif;letter-spacing:-.03em;margin:0}
+.entry {display:grid;grid-template-columns:18% 1fr auto;border-top:1px solid var(--line);padding:32px 0;align-items:center;gap:16px}
+.entry strong {font:500 clamp(24px,3vw,50px)/1.13 Arial,sans-serif;letter-spacing:-.04em}
+.entry small,.journal time,.journal .meta {font:13px/1.6 var(--mono);color:var(--hot);letter-spacing:.05em}
+.entry small {color:#ff83aa}
+.journal .meta {display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:14px 0}
+.meta a,.meta button {display:inline-flex;align-items:center;min-height:44px}
+.meta a:hover,.meta button:hover {color:white;text-decoration:underline}
+.reading {max-width:760px;margin:6vw auto 0}
+.reading h1 {font-size:clamp(38px,5.4vw,78px)}
+.reading p {font-size:clamp(18px,1.55vw,22px);line-height:1.65;color:#e0dbda;margin:26px 0;text-wrap:pretty}
+.reading .scene {position:relative;isolation:isolate;aspect-ratio:2/1}
+.reading img {display:block;width:100%;height:auto}
+.reading .source {color:var(--hot);font:14px var(--mono);display:inline-block;padding:14px 0 36px}
+@media(max-width:700px){
+.entry{grid-template-columns:1fr auto;padding:22px 0;gap:10px}
+.entry strong{grid-row:2;grid-column:1/-1}
+.journal .mast{padding:110px 0 20px}
+.mast #sky{mask-image:linear-gradient(black 40%,transparent)}
+}

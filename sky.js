@@ -5,7 +5,7 @@
   if (!ctx) return;
   function render() {
     if (!sky.clientWidth || !sky.clientHeight) return;
-    let seed = 937;
+    let seed = Number(sky.dataset.seed) || 937;
     const rand = () => (seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296;
     const scale = Math.min(devicePixelRatio, 1800 / sky.clientWidth, 2);
     sky.width = Math.round(sky.clientWidth * scale);
@@ -72,6 +72,15 @@
       d[i]+=n;d[i+1]+=n;d[i+2]+=n;
     }
     ctx.putImageData(film,0,0);
+  }
+  const reroll = document.querySelector("#reroll");
+  if (reroll) {
+    reroll.hidden = false;
+    reroll.onclick = () => {
+      sky.dataset.seed = String(1 + Math.floor(Math.random()*99999));
+      document.querySelector("#seed").textContent = "№ " + sky.dataset.seed;
+      render();
+    };
   }
   new ResizeObserver(render).observe(sky);
 })();
