@@ -3,7 +3,7 @@ layout: base
 ---
 {% if page.locale == 'ru' %}{% assign path = '/ru/journal/' %}{% assign back = 'Журнал' %}{% else %}{% assign path = '/journal/' %}{% assign back = 'Journal' %}{% endif %}
 <div class="reading">
-  <div class="kicker"><a href="{{ path }}">← {{ back }}</a><time datetime="{{ page.stamp }}">{{ page.day }}</time></div>
+  <div class="kicker"><a href="{{ path }}">← {{ back }}</a><time datetime="{{ page.stamp | escape }}">{{ page.day | escape }}</time></div>
   <h1>{{ page.title | escape }}</h1>
   <div class="byline">{{ page.label | escape }}</div>
   {% if page.blocks %}
@@ -18,7 +18,7 @@ layout: base
   {% elsif content.size > 5 %}{{ content }}{% else %}<p class="lines">{{ page.message | escape }}</p>{% endif %}
   {% for photo in page.photos %}
     <figure class="photograph">
-      <img src="data:image/jpeg;base64,{{ photo.data }}" alt="{{ photo.alt | escape }}" width="{{ photo.w }}" height="{{ photo.h }}" loading="lazy">
+      <img src="data:image/jpeg;base64,{{ photo.data | escape }}" alt="{{ photo.alt | escape }}" width="{{ photo.w | escape }}" height="{{ photo.h | escape }}" loading="lazy">
       {% if photo.alt != '' %}<figcaption>{{ photo.alt | escape }}</figcaption>{% endif %}
     </figure>
   {% endfor %}

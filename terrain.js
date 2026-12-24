@@ -12,11 +12,15 @@ let
   t = 0,
   seed = 0,
   last = 0;
+const svgNS = "http://www.w3.org/2000/svg";
+const icon = document.createElementNS(svgNS, "svg");
+const path = document.createElementNS(svgNS, "path");
+icon.setAttribute("viewBox", "0 0 20 20");
+path.setAttribute("stroke-width", "2.5");
+icon.append(path);
+pause.replaceChildren(icon);
 function controls() {
-  pause.innerHTML =
-    '<svg viewBox="0 0 20 20"><path stroke-width="2.5" d="' +
-    (playing ? "M7 5v10M13 5v10" : "M6 4l9 6-9 6z") +
-    '"/></svg>';
+  path.setAttribute("d", playing ? "M7 5v10M13 5v10" : "M6 4l9 6-9 6z");
   pause.title = playing ? (ru ? "Пауза" : "Pause") : ru ? "Продолжить" : "Play";
   next.title = ru ? "Другой рельеф" : "Change terrain";
   for (const b of [pause, next]) b.setAttribute("aria-label", b.title);

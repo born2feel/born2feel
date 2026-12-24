@@ -1,7 +1,7 @@
 {% assign notes = site.pages | where: 'kind', 'note' | where: 'locale', page.locale | sort: 'stamp' | reverse %}
 {% assign total = include.count | default: notes.size %}{% for note in notes limit:total %}
-<a class="entry" href="{{ note.url | remove: 'index.html' }}">
-  <time datetime="{{ note.stamp }}">{{ note.day }}</time>
+<a class="entry" href="{{ note.url | remove: 'index.html' | escape }}">
+  <time datetime="{{ note.stamp | escape }}">{{ note.day | escape }}</time>
   <strong>{{ note.title | escape }}</strong>
   <small>{{ note.label | escape }}</small>
 </a>

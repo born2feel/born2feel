@@ -1,5 +1,8 @@
 (() => {
   'use strict';
+  // Do not even open the local draft database inside another page.
+  if (window.top !== window.self || !window.isSecureContext) return;
+
   const $ = id => document.getElementById(id);
   const element = (tag, value, cls) => {
     const el = document.createElement(tag);
@@ -71,6 +74,7 @@
     for (const key of fields) $(key).value=draft[key] || (key==='langChoice'?'ru':'');
     $('state').textContent=problem?'Не сохранено':draft.updated?'Сохранено':'';
     $('drafts').hidden=true;
+    $('drafts').replaceChildren();
     $('library').setAttribute('aria-expanded','false');
     mediaPanel(!!draft.media || !!draft.mediaName);
     report('');
@@ -110,7 +114,10 @@
     try {
       const old=JSON.parse(localStorage.getItem(legacy));
       if ((old?.title || old?.body) && !drafts.has('legacy')) {
-        const item={...old,id:'legacy',postId:crypto.randomUUID(),migrated:true,photos:[],updated:Date.now()};
+        const item={id:'legacy',postId:crypto.randomUUID(),migrated:true,photos:[],updated:Date.now()};
+        for (const name of ['title','body','tag','langChoice']) {
+          if (typeof old[name]==='string') item[name]=old[name];
+        }
         drafts.set(item.id,item);
         store(item);
       }
@@ -170,13 +177,37 @@
       $('photos').append(wrap);
     });
   }
+  // Only pass recognized raster formats to the browser's image decoder.
+  async function rasterType(file){
+    const bytes=new Uint8Array(await file.slice(0,64).arrayBuffer());
+    const header=String.fromCharCode(...bytes);
+    if (header.startsWith('\xff\xd8\xff')) return 'image/jpeg';
+    if (header.startsWith('\x89PNG\r\n\x1a\n')) return 'image/png';
+    if (/^GIF8[79]a/.test(header)) return 'image/gif';
+    if (header.startsWith('RIFF') && header.slice(8,12)==='WEBP') return 'image/webp';
+    if (header.startsWith('BM')) return 'image/bmp';
+    if (header.slice(4,8)==='ftyp') {
+      const brand=header.slice(8,12);
+      if (/^avi[fs]$/.test(brand)) return 'image/avif';
+      if (/^hei[cxms]$/.test(brand)) return 'image/heic';
+      if (brand==='mif1' || brand==='msf1') return 'image/heif';
+    }
+    throw Error();
+  }
   // Export pixels only. Never store the input file, its name or EXIF.
   async function compress(file){
     if (file.size>32*1024*1024 || /svg/i.test(file.type)) throw Error();
-    const url=URL.createObjectURL(file);
+    const type=await rasterType(file);
+    const url=URL.createObjectURL(file.slice(0,file.size,type));
     try {
       const img=new Image();
-      img.src=url; await img.decode();
+      await new Promise((resolve,reject)=>{
+        img.onload=resolve;
+        img.onerror=reject;
+        img.src=url;
+      });
+      if (!img.naturalWidth || !img.naturalHeight ||
+          img.naturalWidth*img.naturalHeight>64000000) throw Error();
       const canvas=document.createElement('canvas');
       let scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
       for (let attempt=0;attempt<5;attempt++){
@@ -238,7 +269,7 @@
         area.append(player);
       }
       const a=element('a',meta.media_name+' ↗','source');
-      a.href=meta.media;a.rel='noreferrer';a.target='_blank';area.append(a);
+      a.href=meta.media;a.rel='noopener noreferrer';a.target='_blank';area.append(a);
     }
   }
   $('show').onclick=()=>{
@@ -250,7 +281,11 @@
     const now=new Date();
     const locale=draft.langChoice==='en'?'en':'ru';
     const dir=(locale==='ru'?'ru/':'')+'journal/';
-    const id=draft.postId || draft.id;
+    let id=draft.postId || draft.id;
+    if (!/^[a-z0-9-]{1,64}$/i.test(id)) {
+      id=draft.postId=crypto.randomUUID();
+      save();
+    }
     const filename=id+'.md';
     const meta={layout:'note',kind:'note',locale,stamp:now.toISOString(),day:now.toLocaleDateString('ru-RU'),
       title,label:draft.tag.trim()||'NOTES',message:text.trim()||title,blocks:blocks(text),photos:draft.photos,
@@ -260,6 +295,13 @@
       try{u=new URL(draft.media);}catch{}
       if(!u || u.protocol!=='https:' || u.username || u.password){
         mediaPanel(true);$('media').focus();return report('Нужна ссылка HTTPS.');
+      }
+      // A published URL is also visible in the public repository history.
+      const privateKey=/^(?:(?:access|refresh|id|auth)[_-]?token|token|api[_-]?key|password|client_secret|x-(?:amz|goog)-signature)$/i;
+      const fragment=new URLSearchParams(u.hash.slice(1).split('?').pop());
+      if ([...u.searchParams.keys(),...fragment.keys()].some(k=>privateKey.test(k))) {
+        mediaPanel(true);$('media').focus();
+        return report('В ссылке может быть ключ доступа. Нужна публичная ссылка без ключа.');
       }
       meta.media=u.href;
       meta.media_name=draft.mediaName.trim()||u.hostname;
@@ -282,6 +324,12 @@
     window.scrollTo(0,0);$('edit').focus({preventScroll:true});
   };
   $('edit').onclick=()=>{
+    URL.revokeObjectURL(objectUrl);
+    objectUrl=null;
+    $('backup').value='';
+    $('file').textContent='';
+    for (const name of ['download','upload','open','result']) $(name).removeAttribute('href');
+    $('download').removeAttribute('download');
     $('review').hidden=true;$('editor').hidden=false;
     $('preview').replaceChildren();report('');resize();window.scrollTo(0,0);
     $('title').focus({preventScroll:true});

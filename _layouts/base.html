@@ -3,24 +3,26 @@
 {% assign clean = page.url | remove: 'index.html' %}{% assign canonical = clean | prepend: site.url %}
 {% assign summary = page.description | default: page.message | default: page.title | strip_newlines | truncate: 160 | escape %}
 <!doctype html>
-<html lang="{{ page.locale }}">
+<html lang="{{ page.locale | escape }}">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'{% if page.photos %} data:{% endif %};{% if page.player == 'video' or page.player == 'audio' %} media-src https:;{% endif %} worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% unless page.home %}{{ page.title | escape }} · {% endunless %}born2feel</title>
   <meta name="description" content="{{ summary }}">
   <meta name="theme-color" content="#090909">
   <link rel="icon" href="/assets/star.svg" type="image/svg+xml">
-  <link rel="canonical" href="{{ canonical }}">
+  <link rel="canonical" href="{{ canonical | escape }}">
   {% if page.other %}
-  <link rel="alternate" hreflang="{{ page.locale }}" href="{{ canonical }}">
-  <link rel="alternate" hreflang="{% if ru %}en{% else %}ru{% endif %}" href="{{ site.url }}{{ page.other }}">
-  <link rel="alternate" hreflang="x-default" href="{% if ru %}{{ site.url }}{{ page.other }}{% else %}{{ canonical }}{% endif %}">
+  <link rel="alternate" hreflang="{{ page.locale | escape }}" href="{{ canonical | escape }}">
+  <link rel="alternate" hreflang="{% if ru %}en{% else %}ru{% endif %}" href="{{ site.url }}{{ page.other | escape }}">
+  <link rel="alternate" hreflang="x-default" href="{% if ru %}{{ site.url }}{{ page.other | escape }}{% else %}{{ canonical | escape }}{% endif %}">
   {% endif %}
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:type" content="{% if page.kind == 'note' %}article{% else %}website{% endif %}">
   <meta property="og:description" content="{{ summary }}">
-  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:url" content="{{ canonical | escape }}">
   <meta property="og:image" content="{{ site.url }}/assets/night.jpg">
   <meta property="og:image:alt" content="born2feel">
   <meta name="twitter:card" content="summary_large_image">
@@ -30,7 +32,7 @@
   {% if page.home %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"{{ canonical }}","inLanguage":"{{ page.locale }}","mainEntity":{"@type":"Person","name":"born2feel","sameAs":["https://github.com/born2feel"]}}</script>{% endif %}
   <script defer src="/hours.js?v=8"></script>
   {% if page.sky %}<script defer src="/sky.js?v=8"></script>{% endif %}
-  {% if page.home %}<script defer src="/terrain.js?v=8"></script>{% endif %}
+  {% if page.home %}<script defer src="/terrain.js?v=9"></script>{% endif %}
   <script defer src="/portfolio.js?v=8"></script>
 </head>
 <body id="top">
@@ -43,7 +45,7 @@
       <a href="{{ root }}journal/"{% if page.archive %} aria-current="page"{% endif %}>{{ journal }}</a>
       <a href="{{ root }}#work">{{ work }}</a>
       <a class="contact-nav" href="{{ root }}#contact">{{ contact }}</a>
-      {% if page.other %}<a id="lang" href="{{ page.other }}" hreflang="{% if ru %}en{% else %}ru{% endif %}">{% if ru %}EN{% else %}RU{% endif %}</a>{% endif %}
+      {% if page.other %}<a id="lang" href="{{ page.other | escape }}" hreflang="{% if ru %}en{% else %}ru{% endif %}">{% if ru %}EN{% else %}RU{% endif %}</a>{% endif %}
       <button class="hours" type="button" hidden aria-label="After Hours"><span lang="en">After Hours</span></button>
     </nav>
   </header>
