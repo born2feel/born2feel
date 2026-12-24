@@ -1,0 +1,17 @@
+---
+layout: "base"
+locale: "ru"
+other: "/work/kraken-tracker/"
+title: "Kraken Tracker"
+description: "Архив дневных цен и объёмов торгов на Kraken."
+listed: true
+---
+<div class="case">
+  <div class="kicker"><a href="/ru/#work">← Проекты</a><span>03 / 03</span></div>
+  <div class="case-head"><div><h1>Kraken Tracker</h1><div class="stack">Python / CSV / GitHub Actions</div></div>
+  <div><p>Архив дневных цен и объёмов торгов на Kraken.</p><div class="links"><a href="https://github.com/born2feel/kraken-tracker">GitHub</a><a href="https://github.com/born2feel/kraken-tracker/blob/main/data/btc-usd.png">График</a><a href="https://github.com/born2feel/kraken-tracker/blob/main/data/daily.csv">CSV</a></div></div></div>
+  <figure class="photograph"><img src="/assets/kraken-tracker.webp" alt="График цены и объёма торгов BTC/USD" width="920" height="506" fetchpriority="high"></figure>
+  <div class="story"><section><h2>Как убрать дубли</h2><p>Данные за соседние дни могут пересекаться. У каждой свечи два ключевых поля — торговая пара и время. При повторном запросе скрипт сверяет их с CSV, чтобы избежать дублей.</p></section>
+  <section><h2>От CSV до графика</h2><p>GitHub Actions по расписанию запускает сбор данных и перестраивает график. Актуальный график и CSV можно открыть в репозитории.</p><pre><code>python -m kraken_tracker price BTC/USD ETH/USD</code></pre></section></div>
+  <div class="endnote"><a href="/ru/work/cosa/">COSA →</a><button data-share hidden>Поделиться</button><span role="status"></span></div>
+</div>

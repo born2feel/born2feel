@@ -103,6 +103,7 @@ function schedule() {
     frame = requestAnimationFrame(loop);
 }
 new ResizeObserver(() => {
+  if (!canvas.clientWidth || !canvas.clientHeight) return;
   const scale = Math.min(1.75, devicePixelRatio);
   canvas.width = Math.round(canvas.clientWidth * scale);
   canvas.height = Math.round(canvas.clientHeight * scale);

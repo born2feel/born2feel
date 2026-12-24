@@ -1,10 +1,38 @@
-<!doctype html><html lang="{{ page.locale }}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ page.title | escape }} · born2feel</title>
-<link rel="canonical" href="https://born2feel.dev{{ page.url }}"><meta name="description" content="{{ page.message | truncate: 150 | escape }}">
-<link rel="stylesheet" href="/site.css?v=7"></head>
-<body>{% if page.locale == 'ru' %}{% assign root = '/ru/' %}{% assign journal = 'Журнал' %}{% else %}{% assign root = '/' %}{% assign journal = 'Journal' %}{% endif %}
-<header><a class="brand" href="{{ root }}">born2feel</a><a href="{{ root }}journal/">{{ journal }}</a></header>
-<main class="journal"><div class="reading" style="overflow-wrap:anywhere"><time>{{ page.day }} / {{ page.label | escape }}</time>
-<h1>{{ page.title | escape }}</h1><p style="white-space:pre-wrap">{{ page.message | escape }}</p>
-<div class="meta"><a href="{{ root }}journal/">← {{ journal }}</a></div></div></main></body></html>
+---
+layout: base
+---
+{% if page.locale == 'ru' %}{% assign path = '/ru/journal/' %}{% assign back = 'Журнал' %}{% else %}{% assign path = '/journal/' %}{% assign back = 'Journal' %}{% endif %}
+<div class="reading">
+  <div class="kicker"><a href="{{ path }}">← {{ back }}</a><time datetime="{{ page.stamp }}">{{ page.day }}</time></div>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="byline">{{ page.label | escape }}</div>
+  {% if page.blocks %}
+    {% for block in page.blocks %}
+      {% case block.type %}
+        {% when 'h2' %}<h2>{{ block.text | escape }}</h2>
+        {% when 'quote' %}<blockquote>{{ block.text | escape }}</blockquote>
+        {% when 'code' %}<pre><code>{{ block.text | escape }}</code></pre>
+        {% else %}<p class="lines">{{ block.text | escape }}</p>
+      {% endcase %}
+    {% endfor %}
+  {% elsif content.size > 5 %}{{ content }}{% else %}<p class="lines">{{ page.message | escape }}</p>{% endif %}
+  {% for photo in page.photos %}
+    <figure class="photograph">
+      <img src="data:image/jpeg;base64,{{ photo.data }}" alt="{{ photo.alt | escape }}" width="{{ photo.w }}" height="{{ photo.h }}" loading="lazy">
+      {% if photo.alt != '' %}<figcaption>{{ photo.alt | escape }}</figcaption>{% endif %}
+    </figure>
+  {% endfor %}
+  {% if page.media %}
+    {% assign scheme = page.media | slice: 0, 8 %}
+    {% if scheme == 'https://' %}
+      {% if page.player == 'audio' %}<audio controls preload="none" src="{{ page.media | escape }}"></audio>{% endif %}
+      {% if page.player == 'video' %}<video controls playsinline preload="none" src="{{ page.media | escape }}"></video>{% endif %}
+      <a class="source" rel="noreferrer" href="{{ page.media | escape }}">{{ page.media_name | escape }} ↗</a>
+    {% endif %}
+  {% endif %}
+  <div class="endnote">
+    <a href="{{ path }}">← {{ back }}</a>
+    <button data-share hidden>{% if page.locale == 'ru' %}Поделиться{% else %}Share{% endif %}</button>
+    <span role="status"></span>
+  </div>
+</div>

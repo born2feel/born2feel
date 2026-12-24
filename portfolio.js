@@ -1,52 +1,52 @@
 (() => {
   const ru = document.documentElement.lang === "ru";
-  const copy = document.querySelector("#copy");
-  const status = document.querySelector("#contact [role=status]");
-  const handle = document.querySelector("#contact a").textContent;
-  let timer;
-  if (navigator.clipboard?.writeText) {
-    copy.hidden = false;
-    copy.title = copy.getAttribute("aria-label");
-    copy.onclick = async () => {
+  for (const button of document.querySelectorAll('#copy,[data-share]')) {
+    const share = button.hasAttribute('data-share');
+    const status = button.parentElement.querySelector('[role=status]');
+    const value = share ? document.querySelector('link[rel=canonical]').href : button.parentElement.querySelector('a').textContent.trim();
+    const native = share && navigator.share;
+    if (!native && !navigator.clipboard?.writeText) continue;
+    let timer;
+    button.hidden = false;
+    button.onclick = async () => {
       clearTimeout(timer);
       try {
-        await navigator.clipboard.writeText(handle);
-        status.textContent = ru ? "Ник скопирован" : "Username copied";
-      } catch {
-        status.textContent = ru ? "Не удалось скопировать" : "Could not copy";
+        if (native) return await navigator.share({title:document.title,url:value});
+        await navigator.clipboard.writeText(value);
+        status.textContent = ru ? "Скопировано" : "Copied";
+      } catch (e) {
+        if (e.name !== 'AbortError') status.textContent = value;
       }
       timer = setTimeout(() => status.textContent = "", 3000);
     };
   }
-
   const dialog = document.querySelector("dialog");
-  if (!dialog.showModal) return;
+  if (!dialog?.showModal) return;
   const image = dialog.querySelector("img");
   const zoom = dialog.querySelector("#zoom");
   const viewport = dialog.querySelector(".viewport");
   zoom.onclick = () => {
-    const actual = viewport.classList.toggle("actual");
-    zoom.setAttribute("aria-pressed", String(actual));
-    viewport.scrollTo(0, 0);
+    zoom.setAttribute("aria-pressed", viewport.classList.toggle("actual"));
+    viewport.scrollTo(0,0);
   };
   dialog.querySelector("button:last-child").onclick = () => dialog.close();
-  dialog.onclick = event => {
-    if (event.target === dialog) dialog.close();
-  };
-  for (const preview of document.querySelectorAll(".preview")) {
-    const source = preview.querySelector("img");
-    const name = preview.parentElement.querySelector("h3").textContent;
+  dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+  for (const source of document.querySelectorAll(".photograph img")) {
     const button = document.createElement("button");
+    button.type = 'button';
+    const name = source.alt || document.querySelector('h1').textContent;
     button.setAttribute("aria-label", (ru ? "Увеличить изображение " : "Enlarge image of ") + name);
     button.setAttribute("aria-haspopup", "dialog");
+    source.replaceWith(button);
+    button.append(source);
     button.onclick = () => {
       viewport.classList.remove("actual");
-      zoom.setAttribute("aria-pressed", "false");
+      zoom.setAttribute("aria-pressed","false");
       image.src = source.src;
       image.alt = source.alt;
       dialog.querySelector("#caption").textContent = name;
       dialog.showModal();
+      viewport.scrollTo(0,0);
     };
-    preview.append(button);
   }
 })();

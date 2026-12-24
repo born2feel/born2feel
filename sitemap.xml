@@ -1,3 +1,3 @@
 ---
 ---
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://born2feel.dev/</loc></url><url><loc>https://born2feel.dev/journal/937/</loc></url><url><loc>https://born2feel.dev/journal/</loc></url><url><loc>https://born2feel.dev/ru/</loc></url><url><loc>https://born2feel.dev/ru/journal/937/</loc></url><url><loc>https://born2feel.dev/ru/journal/</loc></url>{% for note in site.pages %}{% if note.kind == 'note' %}<url><loc>https://born2feel.dev{{ note.url }}</loc></url>{% endif %}{% endfor %}</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{% for node in site.pages %}{% if node.listed or node.kind == 'note' %}<url><loc>{{ site.url }}{{ node.url | remove: 'index.html' | xml_escape }}</loc></url>{% endif %}{% endfor %}</urlset>

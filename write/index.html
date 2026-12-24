@@ -1,22 +1,66 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Черновик · born2feel</title><link rel="stylesheet" href="/site.css?v=7">
-<style>
-main{width:min(90%,700px);margin:35px auto}label{display:block;margin:20px 0 8px;color:var(--dim)}input,textarea,select{font:inherit;color:inherit;background:#121116;border:1px solid #494349;padding:12px;width:100%;border-radius:5px}textarea{min-height:32vh}button,.publish{display:inline-block;padding:14px;font-size:16px;margin:6px 0}button{border:1px solid #494349}#state{color:var(--dim);font-size:14px}#notice{color:var(--hot)}#preview{overflow-wrap:anywhere}#preview p{white-space:pre-wrap}#backup{min-height:140px}summary{cursor:pointer}a{text-decoration:underline}
-</style></head><body>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src https:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Редактор · born2feel</title>
+  <link rel="icon" href="/assets/star.svg">
+  <link rel="stylesheet" href="/site.css?v=8">
+  <link rel="stylesheet" href="/write/editor.css?v=8">
+  <script defer src="/write/editor.js?v=8"></script>
+</head>
+<body>
 <header><a class="brand" href="/ru/">born2feel</a><a href="/ru/journal/">Журнал</a></header>
-<main><div class="micro">Journal / черновик</div>
-<form id="editor">
-<label for="title">Заголовок</label><input required maxlength="120" id="title">
-<label for="body">Текст</label><textarea required id="body"></textarea>
-<label for="langChoice">Язык</label><select id="langChoice"><option value="ru">Русский</option><option value="en">English</option></select>
-<label for="tag">Метка</label><input id="tag" maxlength="22">
-<p id="state"></p><button>Предпросмотр</button> <button id="clear" type="button">Очистить</button></form>
-<section id="review" hidden><button id="edit">← Изменить</button>
-<div class="reading" id="preview"><time></time><h1></h1><div></div></div>
-<hr>
-<button id="copyNote" class="primary">1. Скопировать запись</button><div id="notice" role="status"></div>
-<a class="publish" id="open" target="_blank" rel="noopener noreferrer">2. Открыть GitHub ↗</a>
-<details><summary>Публикация</summary><p>Вставь текст в новый файл в ветке <b>gh-pages</b>. После подтверждения <b>Commit changes</b> запись станет публичной.</p></details>
-<details><summary>Исходный текст</summary><p id="file"></p><textarea readonly id="backup" aria-label="Код записи"></textarea></details>
-<p><a id="result" target="_blank" rel="noopener">Открыть запись ↗</a></p></section>
+<main>
+  <noscript>Для редактора нужен JavaScript.</noscript>
+  <div id="editor" hidden>
+    <h1 class="visually-hidden">Редактор журнала</h1>
+    <div class="top"><button id="library" aria-expanded="false" aria-controls="drafts">Черновики</button><span id="state" role="status"></span><button id="new">+ Новая</button></div>
+    <div hidden id="drafts"></div>
+    <label class="field" for="title">Заголовок</label>
+    <textarea id="title" rows="1" maxlength="120" required></textarea>
+    <div class="tools-row">
+      <label class="add">+ Фото<input type="file" accept="image/*" multiple id="files"></label>
+      <button id="mediaButton" aria-expanded="false" aria-controls="mediaFields">+ Медиа</button>
+      <button data-format="## " aria-label="H2 — Подзаголовок">H2</button>
+      <button data-format="> " aria-label="Цитата">“ ”</button>
+      <button data-format="    " aria-label="Код">&lt;/&gt;</button>
+    </div>
+    <label class="field" for="body">Текст</label>
+    <textarea id="body" rows="9" maxlength="50000"></textarea>
+    <div id="photos"></div>
+    <div id="mediaFields" hidden>
+      <label>Ссылка HTTPS<input id="media" type="url" autocapitalize="off" spellcheck="false"></label>
+      <label>Подпись<input id="mediaName" maxlength="90"></label>
+    </div>
+    <div class="cols">
+      <label>Язык<select id="langChoice"><option value="ru">Русский</option><option value="en">English</option></select></label>
+      <label>Метка<input id="tag" maxlength="22"></label>
+    </div>
+    <div class="bottom"><button id="clear">Удалить</button><button class="primary" id="show">Предпросмотр</button></div>
+  </div>
+  <section id="review" hidden>
+    <button id="edit">← Изменить</button>
+    <div class="reading" id="preview"></div>
+    <div class="export">
+      <h2>Публикация</h2>
+      <a id="download" class="primary">1. Скачать запись</a>
+      <a id="upload" target="_blank" rel="noopener noreferrer">2. Загрузить в GitHub ↗</a>
+      <p id="file"></p>
+      <details><summary>Как опубликовать</summary>
+        <p>Сохрани файл в «Файлы». Открой GitHub, выбери этот файл и подтверди Commit changes в gh-pages. Запись и вложения станут публичными. После сборки ссылка ниже откроет запись.</p>
+      </details>
+      <details><summary>Через буфер обмена</summary>
+        <button id="copyNote">Скопировать</button>
+        <a id="open" target="_blank" rel="noopener noreferrer">Новый файл ↗</a>
+        <textarea id="backup" aria-label="Исходный текст" rows="4" readonly></textarea>
+      </details>
+      <a id="result" target="_blank" rel="noopener">Проверить публикацию ↗</a>
+    </div>
+  </section>
+  <p id="notice" role="status"></p>
 </main>
-<script src="/write/editor.js?v=2"></script></body></html>
+</body></html>

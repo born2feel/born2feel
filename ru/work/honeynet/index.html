@@ -1,0 +1,17 @@
+---
+layout: "base"
+locale: "ru"
+other: "/work/honeynet/"
+title: "honeynet"
+description: "Имитация командной строки с записью и повтором сессий ботов."
+listed: true
+---
+<div class="case">
+  <div class="kicker"><a href="/ru/#work">← Проекты</a><span>02 / 03</span></div>
+  <div class="case-head"><div><h1>honeynet</h1><div class="stack">Go / React / SQLite</div></div>
+  <div><p>Имитация командной строки с записью и повтором сессий ботов.</p><div class="links"><a href="https://github.com/born2feel/honeynet">GitHub</a><a href="https://github.com/born2feel/born2feel/blob/main/assets/honeynet-replay.gif">Запись сессии</a></div></div></div>
+  <figure class="photograph"><img src="/assets/honeynet.webp" alt="Карта и лента событий на демонстрационных данных" width="960" height="545" fetchpriority="high"></figure>
+  <div class="story"><section><h2>Сессия по командам</h2><p>Время входа мало говорит о том, что происходило дальше. Сервис на Go записывает последовательность команд в SQLite. Оболочка работает с виртуальной файловой системой в памяти и не запускает команды на сервере.</p></section>
+  <section><h2>Просмотр записи</h2><p>Панель на React получает события через WebSocket. Записанную сессию можно посмотреть в реальном времени или ускорить в 4 и 16 раз. На скриншоте и в примере использованы синтетические данные.</p><pre><code>SSH / Telnet / HTTP   →   Go   →   SQLite</code></pre></section></div>
+  <div class="endnote"><a href="/ru/work/kraken-tracker/">Kraken Tracker →</a><button data-share hidden>Поделиться</button><span role="status"></span></div>
+</div>

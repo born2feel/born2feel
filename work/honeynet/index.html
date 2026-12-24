@@ -1,0 +1,17 @@
+---
+layout: "base"
+locale: "en"
+other: "/ru/work/honeynet/"
+title: "honeynet"
+description: "A simulated shell that records and replays bot sessions."
+listed: true
+---
+<div class="case">
+  <div class="kicker"><a href="/#work">← Projects</a><span>02 / 03</span></div>
+  <div class="case-head"><div><h1>honeynet</h1><div class="stack">Go / React / SQLite</div></div>
+  <div><p>A simulated shell that records and replays bot sessions.</p><div class="links"><a href="https://github.com/born2feel/honeynet">GitHub</a><a href="https://github.com/born2feel/born2feel/blob/main/assets/honeynet-replay.gif">Session replay</a></div></div></div>
+  <figure class="photograph"><img src="/assets/honeynet.webp" alt="Dashboard with a map and synthetic session activity" width="960" height="545" fetchpriority="high"></figure>
+  <div class="story"><section><h2>A session, command by command</h2><p>A login event tells you when a connection started. It leaves out what followed. The Go service records the sequence of commands in SQLite. The shell uses an in-memory filesystem and never runs the commands on the host.</p></section>
+  <section><h2>Watching a replay</h2><p>The React dashboard receives live events over WebSocket. Open a recorded session to replay it at 1×, 4× or 16×. The screenshot and the linked example use simulated traffic.</p><pre><code>SSH / Telnet / HTTP   →   Go   →   SQLite</code></pre></section></div>
+  <div class="endnote"><a href="/work/kraken-tracker/">Kraken Tracker →</a><button data-share hidden>Share</button><span role="status"></span></div>
+</div>

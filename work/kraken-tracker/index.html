@@ -1,0 +1,17 @@
+---
+layout: "base"
+locale: "en"
+other: "/ru/work/kraken-tracker/"
+title: "Kraken Tracker"
+description: "A daily price and volume archive built from Kraken market data."
+listed: true
+---
+<div class="case">
+  <div class="kicker"><a href="/#work">← Projects</a><span>03 / 03</span></div>
+  <div class="case-head"><div><h1>Kraken Tracker</h1><div class="stack">Python / CSV / GitHub Actions</div></div>
+  <div><p>A daily price and volume archive built from Kraken market data.</p><div class="links"><a href="https://github.com/born2feel/kraken-tracker">GitHub</a><a href="https://github.com/born2feel/kraken-tracker/blob/main/data/btc-usd.png">Latest chart</a><a href="https://github.com/born2feel/kraken-tracker/blob/main/data/daily.csv">CSV</a></div></div></div>
+  <figure class="photograph"><img src="/assets/kraken-tracker.webp" alt="BTC/USD historical price and volume chart" width="920" height="506" fetchpriority="high"></figure>
+  <div class="story"><section><h2>Keeping duplicate rows out</h2><p>A daily update can overlap yesterday’s data. The tracker identifies each candle by currency pair and timestamp. Repeating a collection keeps the CSV free of duplicate entries.</p></section>
+  <section><h2>From CSV to chart</h2><p>GitHub Actions runs the collector on a schedule and rebuilds the chart. The latest CSV and chart are available in the repository.</p><pre><code>python -m kraken_tracker price BTC/USD ETH/USD</code></pre></section></div>
+  <div class="endnote"><a href="/work/cosa/">COSA →</a><button data-share hidden>Share</button><span role="status"></span></div>
+</div>

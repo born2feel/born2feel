@@ -1,23 +1,30 @@
 (() => {
- const ru = document.documentElement.lang === "ru";
- const button = document.createElement('button');
- button.className='hours';
- button.textContent='After Hours';
- button.lang='en';
- button.title=ru?'Ночной режим с 00 до 06 по местному времени':'Night mode from midnight to 6 am';
- const header=document.querySelector('header');
- header.after(button);
- let manual=null;
- function set(active) {
-   document.documentElement.classList.toggle('night',active);
-   button.setAttribute('aria-pressed', String(active));
-   document.dispatchEvent(new Event('skychange'));
- }
- function sync() {
-   const active=manual ?? (new Date().getHours()<6);
-   if(button.getAttribute('aria-pressed')!==String(active)) set(active);
- }
- button.onclick=()=>{manual=button.getAttribute('aria-pressed')!=='true';sync()};
- sync();
- setInterval(sync,60000);
+  const toggle = document.querySelector('.hours');
+  const key = 'after-hours';
+  const ru = document.documentElement.lang === 'ru';
+  toggle.hidden = false;
+  let manual = null;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(key));
+    if (saved && Date.now() < saved.until) manual = saved;
+  } catch {}
+  function sync() {
+    const h = new Date().getHours();
+    const enabled = manual && Date.now() < manual.until ? manual.on : h < 6;
+    if (toggle.getAttribute('aria-pressed') === String(enabled)) return;
+    toggle.setAttribute('aria-pressed', enabled);
+    toggle.title = enabled ? (ru ? 'Выключить After Hours' : 'Disable After Hours') : (ru ? 'Включить After Hours' : 'Enable After Hours');
+    document.documentElement.classList.toggle('night',enabled);
+    document.dispatchEvent(new Event('skychange'));
+  }
+  toggle.onclick = () => {
+    const next = new Date();
+    next.setHours(next.getHours() < 6 ? 6 : 24, 0, 0, 0);
+    manual = {on: toggle.getAttribute('aria-pressed') !== 'true', until: next.getTime()};
+    try { sessionStorage.setItem(key,JSON.stringify(manual)); } catch {}
+    sync();
+  };
+  sync();
+  setInterval(sync,60000);
+  window.addEventListener('pageshow',sync);
 })();

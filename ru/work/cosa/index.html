@@ -1,0 +1,17 @@
+---
+layout: "base"
+locale: "ru"
+other: "/work/cosa/"
+title: "COSA"
+description: "Локальный ИИ-ассистент для компьютера без видеокарты."
+listed: true
+---
+<div class="case">
+  <div class="kicker"><a href="/ru/#work">← Проекты</a><span>01 / 03</span></div>
+  <div class="case-head"><div><h1>COSA</h1><div class="stack">Rust / Ollama / Telegram</div></div>
+  <div><p>Локальный ИИ-ассистент для компьютера без видеокарты.</p><div class="links"><a href="https://github.com/born2feel/cosa">GitHub</a><a href="https://github.com/born2feel/cosa/blob/main/docs/ARCHITECTURE.md">Архитектура</a><a href="/ru/journal/one-slot/">Заметка о COSA</a></div></div></div>
+  <figure class="photograph"><img src="/assets/cosa.webp" alt="Результат вычисления 137 × 249 в консоли COSA" width="1100" height="757" fetchpriority="high"></figure>
+  <div class="story"><section><h2>Одна генерация за раз</h2><p>Раньше длинный ответ задерживал даже проверку статуса в Telegram. Теперь сервер на Rust сначала определяет тип запроса. Расчёты и поиск по памяти выполняются отдельно, пока Ollama генерирует ответ.</p></section>
+  <section><h2>Локальная проверка</h2><p>В демо запрос 137 × 249 проходит через тот же маршрутизатор. Калькулятор возвращает 34113 без модели и базы данных. Для первой сборки понадобится сеть.</p><pre><code>cargo run --locked -p cosa -- demo</code></pre></section></div>
+  <div class="endnote"><a href="/ru/work/honeynet/">honeynet →</a><button data-share hidden>Поделиться</button><span role="status"></span></div>
+</div>

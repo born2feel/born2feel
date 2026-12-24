@@ -1,12 +1,15 @@
 ---
+layout: "base"
+archive: true
+listed: true
+sky: true
+locale: "en"
+other: "/ru/journal/"
+title: "Journal"
+description: "Notes by born2feel on software, experiments and digital art."
 ---
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Journal · born2feel</title><meta name="description" content="Notes on code and digital art">
-<link rel="canonical" href="https://born2feel.dev/journal/"><link rel="alternate" hreflang="en" href="https://born2feel.dev/journal/"><link rel="alternate" hreflang="ru" href="https://born2feel.dev/ru/journal/">
-<meta property="og:image" content="https://born2feel.dev/assets/night.jpg"><meta property="og:title" content="Journal">
-<link rel="alternate" type="application/rss+xml" title="Journal" href="/journal/feed.xml">
-<link rel="stylesheet" href="/site.css?v=7"></head><body id="top">
-<header><a class="brand" href="/">born2feel</a><nav><a href="/journal/">Journal</a><a href="/#work">Work</a><a id="lang" href="/ru/journal/">RU</a></nav></header>
-<main class="journal"><div class="mast"><canvas aria-hidden="true" id="sky"></canvas><h1 lang="en">Journal</h1></div><div class="meta"><span>INDEX</span><a href="feed.xml">RSS ↗</a></div>{% assign entries = site.pages | where: 'kind', 'note' | where: 'locale', 'en' | sort: 'stamp' | reverse %}{% for note in entries %}<a class="entry" href="{{ note.url }}"><time>{{ note.day }}</time><strong>{{ note.title | escape }}</strong><small>{{ note.label | escape }} ↗</small></a>{% endfor %}<a class="entry" href="/journal/937/"><time datetime="2026-12-24">24.12.26</time><strong>A tree called 937</strong><small>CANVAS ↗</small></a></main><footer><a href="/">born2feel.dev</a><a href="/journal/feed.xml">RSS</a></footer>
-<script defer src="/sky.js?v=3"></script><script src="/hours.js"></script></body></html>
+<div class="journal">
+  <div class="mast"><canvas aria-hidden="true" id="sky"></canvas><h1 lang="en">Journal</h1></div>
+  <div class="meta"><span>Entries</span><a href="feed.xml">RSS ↗</a></div>
+  {% include list.html %}
+</div>

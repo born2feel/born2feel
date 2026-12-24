@@ -1,0 +1,17 @@
+---
+layout: "base"
+locale: "en"
+other: "/ru/work/cosa/"
+title: "COSA"
+description: "A local AI assistant for a CPU-only machine."
+listed: true
+---
+<div class="case">
+  <div class="kicker"><a href="/#work">← Projects</a><span>01 / 03</span></div>
+  <div class="case-head"><div><h1>COSA</h1><div class="stack">Rust / Ollama / Telegram</div></div>
+  <div><p>A local AI assistant for a CPU-only machine.</p><div class="links"><a href="https://github.com/born2feel/cosa">GitHub</a><a href="https://github.com/born2feel/cosa/blob/main/docs/ARCHITECTURE.md">Architecture</a><a href="/journal/one-slot/">Read the note</a></div></div></div>
+  <figure class="photograph"><img src="/assets/cosa.webp" alt="COSA console showing the result of 137 × 249" width="1100" height="757" fetchpriority="high"></figure>
+  <div class="story"><section><h2>One generation at a time</h2><p>A long reply used to block even a status check in Telegram. COSA now routes a request before it reaches the model. Arithmetic and memory lookups run independently while Ollama uses its generation slot.</p></section>
+  <section><h2>Try it offline</h2><p>The demo passes 137 × 249 through the router. The calculator returns 34113 with no model or database running. The first build downloads dependencies.</p><pre><code>cargo run --locked -p cosa -- demo</code></pre></section></div>
+  <div class="endnote"><a href="/work/honeynet/">honeynet →</a><button data-share hidden>Share</button><span role="status"></span></div>
+</div>

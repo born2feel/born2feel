@@ -1,89 +1,14 @@
-<!doctype html>
-
-<html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <link rel="preload" href="../assets/gothic.woff2" as="font" type="font/woff2" crossorigin />
-    <title>born2feel</title>
-    <meta
-      content="Портфолио born2feel. COSA — локальный ИИ-ассистент на Rust, honeynet для анализа сессий и Kraken Tracker для сбора рыночных данных."
-      name="description"
-    />
-    <meta content="#090909" name="theme-color" />
-    <link
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23ccff18' stroke-width='6' d='M16 0v32M0 16h32M5 5l22 22M5 27L27 5'/%3E%3C/svg%3E"
-      rel="icon"
-    />
-    <link href="../site.css?v=7" rel="stylesheet" />
-    <link href="https://born2feel.dev/ru/" rel="canonical" />
-    <link
-      href="https://born2feel.dev/"
-      hreflang="en"
-      rel="alternate"
-    />
-    <link
-      href="https://born2feel.dev/ru/"
-      hreflang="ru"
-      rel="alternate"
-    />
-    <link
-      href="https://born2feel.dev/"
-      hreflang="x-default"
-      rel="alternate"
-    />
-    <meta content="born2feel" property="og:title" />
-    <meta content="website" property="og:type" />
-    <meta
-      content="Портфолио born2feel. COSA — локальный ИИ-ассистент на Rust, honeynet для анализа сессий и Kraken Tracker для сбора рыночных данных."
-      property="og:description"
-    />
-    <meta
-      content="https://born2feel.dev/ru/"
-      property="og:url"
-    />
-    <meta
-      content="https://born2feel.dev/assets/night.jpg"
-      property="og:image"
-    />
-    <meta content="born2feel" property="og:image:alt" />
-    <meta content="summary_large_image" name="twitter:card" />
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "url": "https://born2feel.dev/ru/",
-        "inLanguage": "ru",
-        "mainEntity": {
-          "@type": "Person",
-          "name": "born2feel",
-          "sameAs": ["https://github.com/born2feel"]
-        }
-      }
-    </script>
-  <link rel="alternate" type="application/rss+xml" title="Journal" href="/ru/journal/feed.xml" /></head>
-  <body id="top">
-    <a class="skip" href="#work">К проектам</a>
-    <header>
-      <a class="brand" aria-label="b2f — born2feel" href="#top"
-        ><svg aria-hidden="true" viewbox="0 0 32 32">
-          <path d="M16 0v32M0 16h32M5 5l22 22M5 27L27 5"></path></svg
-        >b2f</a
-      >
-      <nav><a href="/ru/journal/">Журнал</a>
-        <a href="#work">Проекты</a><a class="contact-nav" href="#contact">Контакт</a><a
-          aria-label="EN — English"
-          href="../"
-          hreflang="en"
-          id="lang"
-          lang="en"
-          >EN</a
-        >
-      </nav>
-    </header>
-    <main>
-      <section class="hero">
+---
+layout: "base"
+home: true
+listed: true
+sky: true
+locale: "ru"
+other: "/"
+title: "born2feel"
+description: "Проекты born2feel на Rust, Go и Python. COSA, honeynet, Kraken Tracker и журнал о разработке."
+---
+<section class="hero">
         <canvas id="sky" aria-hidden="true"></canvas>
         <button id="mode" hidden aria-pressed="false"><span aria-hidden="true">◈</span> Рельеф</button>
         <div class="copy">
@@ -118,94 +43,39 @@
           </div>
         </figure>
       </section>
-      <section id="work" tabindex="-1">
-        <div class="bar">
-          <h2><span>Проекты</span><sup>03</sup></h2>
-          <a href="https://github.com/born2feel?tab=repositories"
-            >Все репозитории</a
-          >
-        </div>
-        <div class="grid">
-          <article id="cosa">
-            <div class="preview">
-              <img
-                alt="Консоль COSA с результатом вычисления и статусом сервисов"
-                decoding="async"
-                height="757"
-                loading="lazy"
-                src="../assets/cosa.webp"
-                width="1100"
-              />
-            </div>
-            <h3>COSA</h3>
-              <div class="stack">
-                <span>Rust</span><span>Ollama</span><span>Telegram</span>
-              </div>
-              <p>Локальный ИИ-ассистент на CPU. Сервер на Rust обрабатывает команды отдельно от запросов к модели. Пока Ollama пишет ответ, можно проверить статус или найти заметку.</p>
-              <div class="links">
-                <a aria-label="Код · COSA" href="https://github.com/born2feel/cosa">Код</a>
-                <a aria-label="Архитектура · COSA" href="https://github.com/born2feel/cosa/blob/main/docs/ARCHITECTURE.md">Архитектура</a>
-              </div>
-          </article>
-          <article id="honeynet">
-            <div class="preview">
-              <img
-                alt="Карта и лента событий в демо honeynet"
-                decoding="async"
-                height="545"
-                loading="lazy"
-                src="../assets/honeynet.webp"
-                width="960"
-              />
-            </div>
-            <h3>honeynet</h3>
-            <div class="stack">
-              <span>Go</span><span>React</span><span>SQLite</span>
-            </div>
-            <p>Бот попадает в имитацию командной строки. Каждая команда сохраняется в SQLite. Сессию можно воспроизвести от входа до отключения, не выполняя самих команд.</p>
-            <div class="links">
-              <a
-                aria-label="Код · honeynet"
-                href="https://github.com/born2feel/honeynet"
-                >Код</a
-              ><a
-                aria-label="Запись сессии · honeynet"
-                href="https://github.com/born2feel/born2feel/blob/main/assets/honeynet-replay.gif"
-                >Запись сессии</a
-              >
-            </div>
-          </article>
-          <article id="kraken-tracker">
-            <div class="preview">
-              <img
-                alt="График цены и объёма торгов BTC/USD"
-                decoding="async"
-                height="506"
-                loading="lazy"
-                src="../assets/kraken-tracker.webp"
-                width="920"
-              />
-            </div>
-            <h3>Kraken Tracker</h3>
-            <div class="stack">
-              <span>Python</span><span>CSV</span><span>GitHub Actions</span>
-            </div>
-            <p>История торгов BTC/USD на Kraken. Каждый день скрипт добавляет в CSV недостающие свечи и обновляет график цены и объёма торгов.</p>
-            <div class="links">
-              <a
-                aria-label="Код · Kraken Tracker"
-                href="https://github.com/born2feel/kraken-tracker"
-                >Код</a
-              ><a
-                aria-label="График · Kraken Tracker"
-                href="https://github.com/born2feel/kraken-tracker/blob/main/data/btc-usd.png"
-                >График</a
-              >
-            </div>
-          </article>
-        </div>
-      </section>
-      <section id="contact">
+<section id="work">
+  <div class="bar"><h2>Проекты</h2><a href="https://github.com/born2feel?tab=repositories">Все репозитории</a></div>
+  <div class="grid"><article id="cosa">
+  <a class="card" href="/ru/work/cosa/">
+    <div class="preview"><img src="/assets/cosa.webp" alt="Результат вычисления 137 × 249 в консоли COSA" width="1100" height="757" loading="lazy" decoding="async"></div>
+    <h3>COSA<span aria-hidden="true">↗</span></h3>
+  </a>
+  <div class="stack">Rust / Ollama / Telegram</div>
+  <p>Локальный ИИ-ассистент для компьютера без видеокарты.</p>
+</article>
+<article id="honeynet">
+  <a class="card" href="/ru/work/honeynet/">
+    <div class="preview"><img src="/assets/honeynet.webp" alt="Карта и лента событий на демонстрационных данных" width="960" height="545" loading="lazy" decoding="async"></div>
+    <h3>honeynet<span aria-hidden="true">↗</span></h3>
+  </a>
+  <div class="stack">Go / React / SQLite</div>
+  <p>Имитация командной строки с записью и повтором сессий ботов.</p>
+</article>
+<article id="kraken-tracker">
+  <a class="card" href="/ru/work/kraken-tracker/">
+    <div class="preview"><img src="/assets/kraken-tracker.webp" alt="График цены и объёма торгов BTC/USD" width="920" height="506" loading="lazy" decoding="async"></div>
+    <h3>Kraken Tracker<span aria-hidden="true">↗</span></h3>
+  </a>
+  <div class="stack">Python / CSV / GitHub Actions</div>
+  <p>Архив дневных цен и объёмов торгов на Kraken.</p>
+</article>
+</div>
+</section>
+<section id="latest">
+  <div class="bar"><h2>Журнал</h2><a href="/ru/journal/">Все записи</a></div>
+  {% include list.html count=3 %}
+</section>
+<section id="contact">
         <h2 class="micro eyebrow">Написать в Telegram</h2>
         <div class="contact-row">
           <a href="https://t.me/archcarcosa">@archcarcosa<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg></a>
@@ -215,14 +85,3 @@
           <span role="status"></span>
         </div>
       </section>
-    </main>
-    <footer><span>© born2feel</span><a href="#top">Наверх ↑</a></footer>
-    <dialog aria-labelledby="caption">
-      <div><span id="caption"></span><button id="zoom" aria-pressed="false" aria-label="Исходный размер">1:1</button><button aria-label="Закрыть">×</button></div>
-      <div class="viewport"><img alt="" /></div>
-    </dialog>
-    <script defer src="../portfolio.js?v=3"></script>
-    <script defer src="../sky.js?v=3"></script>
-    <script defer="" src="../terrain.js?v=5"></script>
-  <script src="/hours.js"></script></body>
-</html>
