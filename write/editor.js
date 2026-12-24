@@ -9,7 +9,7 @@
    for (const field of fields) draft[field] = $(field).value;
    try {
      localStorage.setItem(key, JSON.stringify(draft));
-     $('state').textContent='Черновик сохранён в этом браузере';
+     $('state').textContent='Сохранено';
    } catch { $('state').textContent='Браузер не сохранил черновик. Скопируй его до выхода.'; }
  }
  $('editor').oninput=save;
@@ -53,7 +53,7 @@
  $('copyNote').onclick=async()=>{
    try {
      await navigator.clipboard.writeText($('backup').value);
-     $('notice').textContent='Скопировано. Теперь открой GitHub.';
+     $('notice').textContent='Скопировано';
    } catch {
      $('backup').closest('details').open=true;
      $('backup').select(); $('notice').textContent='Скопируй выделенный текст вручную.';
