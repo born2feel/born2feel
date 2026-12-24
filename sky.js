@@ -12,7 +12,8 @@
     sky.height = Math.round(sky.clientHeight * scale);
     const w = 720 * sky.width / sky.height;
     const x = w * (w < 1100 ? .38 : .67);
-    const y = 286;
+    const night=document.documentElement.classList.contains('night');
+    const y = night ? 215 : 286;
     const k = sky.height / 720;
     ctx.setTransform(k,0,0,k,0,0);
     const glow = ctx.createRadialGradient(x,y,0,x,y,830);
@@ -23,12 +24,23 @@
     glow.addColorStop(.59,"#670139");
     glow.addColorStop(.87,"#170921");
     glow.addColorStop(1,"#080711");
-    ctx.fillStyle = glow;
+    if (night) {
+      const colors=['#effcff','#8adeff','#3a77c7','#293079','#121333','#09081e','#040414'];
+      const blue=ctx.createRadialGradient(x,y,0,x,y,830);
+      [0,.047,.115,.29,.59,.87,1].forEach((r,i)=>blue.addColorStop(r,colors[i]));
+      ctx.fillStyle=blue;
+    } else ctx.fillStyle = glow;
     ctx.fillRect(0,0,w,720);
     ctx.fillStyle = "#fffdec";
     ctx.beginPath();
     ctx.arc(x,y,42,0,Math.PI*2);
     ctx.fill();
+    if(night){
+      ctx.fillStyle='#152152';
+      ctx.beginPath();ctx.arc(x+17,y-9,39,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#dafaff';
+      for(let i=1;i<240;i++)ctx.fillRect((i*777.73)%w,(i*i*11.83)%630,i%3*.65+.5,1.2);
+    }
     // Tapered limbs subdivide at irregular intervals.
     function limb(px,py,angle,length,radius,depth) {
       let side = rand() < .5 ? -1 : 1;
@@ -82,5 +94,6 @@
       render();
     };
   }
+  document.addEventListener('skychange',render);
   new ResizeObserver(render).observe(sky);
 })();

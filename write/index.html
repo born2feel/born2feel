@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Черновик · born2feel</title><link rel="stylesheet" href="/site.css?v=7">
+<style>
+main{width:min(90%,700px);margin:35px auto}label{display:block;margin:20px 0 8px;color:var(--dim)}input,textarea,select{font:inherit;color:inherit;background:#121116;border:1px solid #494349;padding:12px;width:100%;border-radius:5px}textarea{min-height:32vh}button,.publish{display:inline-block;padding:14px;font-size:16px;margin:6px 0}button{border:1px solid #494349}#state,aside{color:var(--dim);font-size:14px}#notice{color:var(--hot)}#preview{overflow-wrap:anywhere}#preview p{white-space:pre-wrap}#backup{min-height:140px}summary{cursor:pointer}a{text-decoration:underline}
+</style></head><body>
+<header><a class="brand" href="/ru/">born2feel</a><a href="/ru/journal/">Журнал</a></header>
+<main><div class="micro">Journal / черновик</div>
+<form id="editor">
+<label for="title">Заголовок</label><input required maxlength="120" id="title">
+<label for="body">Текст</label><textarea required id="body" placeholder="Пиши здесь. Пустая строка начинает новый абзац."></textarea>
+<label for="langChoice">В каком журнале опубликовать</label><select id="langChoice"><option value="ru">Русский</option><option value="en">English</option></select>
+<label for="tag">Метка</label><input id="tag" maxlength="22" placeholder="NOTES">
+<p id="state"></p><button>Предпросмотр</button> <button id="clear" type="button">Очистить</button></form>
+<section id="review" hidden><button id="edit">← Изменить</button>
+<div class="reading" id="preview"><time></time><h1></h1><div></div></div>
+<hr><p>Запись станет публичной после коммита в GitHub. Проверь текст и не добавляй личные данные.</p>
+<button id="copyNote" class="primary">1. Скопировать запись</button><div id="notice" role="status"></div>
+<a class="publish" id="open" target="_blank" rel="noopener noreferrer">2. Открыть GitHub ↗</a>
+<p>Вставь скопированное в редактор нового файла. Проверь ветку <b>gh-pages</b> и нажми <b>Commit changes</b>. Подтверди коммит в эту ветку. Дождись сборки Pages.</p>
+<details><summary>Имя файла и текст для ручного копирования</summary><p id="file"></p><textarea readonly id="backup" aria-label="Код записи"></textarea></details>
+<p><a id="result" target="_blank" rel="noopener">Проверить запись после публикации ↗</a></p></section>
+<aside>Один черновик на этом устройстве. Очисти его после публикации, чтобы начать новую запись. Для публикации нужен доступ к репозиторию born2feel/born2feel.</aside></main>
+<script src="/write/editor.js"></script></body></html>

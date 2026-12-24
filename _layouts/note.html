@@ -1,0 +1,10 @@
+<!doctype html><html lang="{{ page.locale }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · born2feel</title>
+<link rel="canonical" href="https://born2feel.dev{{ page.url }}"><meta name="description" content="{{ page.message | truncate: 150 | escape }}">
+<link rel="stylesheet" href="/site.css?v=7"></head>
+<body>{% if page.locale == 'ru' %}{% assign root = '/ru/' %}{% assign journal = 'Журнал' %}{% else %}{% assign root = '/' %}{% assign journal = 'Journal' %}{% endif %}
+<header><a class="brand" href="{{ root }}">born2feel</a><a href="{{ root }}journal/">{{ journal }}</a></header>
+<main class="journal"><div class="reading" style="overflow-wrap:anywhere"><time>{{ page.day }} / {{ page.label | escape }}</time>
+<h1>{{ page.title | escape }}</h1><p style="white-space:pre-wrap">{{ page.message | escape }}</p>
+<div class="meta"><a href="{{ root }}journal/">← {{ journal }}</a></div></div></main></body></html>

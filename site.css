@@ -299,3 +299,17 @@ dialog button:hover,
 .journal .mast{padding:110px 0 20px}
 .mast #sky{mask-image:linear-gradient(black 40%,transparent)}
 }
+.entry {overflow-wrap:anywhere;grid-template-columns:18% minmax(0,1fr) minmax(0,max-content)}
+.entry small{max-width:12em}
+.hours{position:absolute;z-index:3;left:var(--margin);top:78px;min-height:44px;font:12px var(--mono);color:white;text-transform:uppercase;letter-spacing:.08em;text-shadow:0 1px 3px black}
+.hours:before{content:"";display:inline-block;width:12px;height:12px;margin-right:9px;border-radius:50%;box-shadow:inset 4px -2px var(--hot)}
+.night {--hot:#9df6ff;--bg:#050613;--ink:#ebedff;--line:#27324e}
+.night .hours:before{background:var(--hot);box-shadow:0 0 12px var(--hot)}
+.night #contact{background:radial-gradient(ellipse at bottom,#2b317352,transparent 70%)}
+.night .brand svg{color:#ff96cc}
+.night .primary{color:#080715}
+.night .primary:hover{background:white}
+@media(max-width:760px){.hours{top:68px;background:#090909b8;padding:0 8px;font-size:10px}}
+@media(max-width:700px){.entry{grid-template-columns:1fr auto}}
+.journal .mast{padding-top:max(64px,8vw)}
+@media(max-width:760px){.journal .mast{padding-top:100px}}
